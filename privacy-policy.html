@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flowly AI Privacy Policy</title>
+    <title>FlowlyAI Privacy Policy</title>
 
     <style>
         body {
@@ -79,10 +79,10 @@
 
 <body>
 
-<h1>Flowly AI Privacy Policy</h1>
+<h1>FlowlyAI Privacy Policy</h1>
 
 <p class="updated">
-    <strong>Last updated:</strong> 28/11/2026
+    <strong>Last updated:</strong> 29/11/2026
 </p>
 
 
@@ -122,12 +122,12 @@
 
     <li>
         <strong>Firebase UID:</strong> A unique identifier used to associate your
-        account with your tasks, schedules, preferences, and other app data.
+        account with your tasks, preferences, and other app data.
     </li>
 
     <li>
         <strong>Sign-in provider:</strong> Information about whether you use
-        email/password, Google, or Microsoft to sign in.
+        email/password or Google to sign in.
     </li>
 
     <li>
@@ -143,9 +143,10 @@
 </p>
 
 <p>
-    If you use Google or Microsoft to sign in, we receive information required
-    to authenticate your account, such as your name, email address, and unique
-    account identifier, through the relevant authentication service.
+    If you use Google to sign in, Google provides the information required to
+    authenticate your account, such as your name, email address, and provider
+    account identifier. Flowly AI also uses Firebase Authentication to manage
+    email verification and password-reset functionality.
 </p>
 
 
@@ -160,7 +161,7 @@
     <li>Interests</li>
     <li>Occupation</li>
     <li>Tasks and task information</li>
-    <li>Schedule information</li>
+    <li>Individual tasks that make up your schedules and their associated details</li>
     <li>Scheduling preferences</li>
     <li>Goals</li>
     <li>Wake-up and bedtime preferences</li>
@@ -168,7 +169,8 @@
     <li>Task categories</li>
     <li>Task completion information</li>
     <li>Productivity and completed-task history</li>
-    <li>Preferences and settings, including notification preferences</li>
+    <li>Preferences and settings used by scheduling and other app features</li>
+    <li>Notification preferences, which are stored locally on your device</li>
     <li>Personal goals set by the user (only the goal name is collected)</li>
     <li>Reminders and reminder information</li>
     <li>Thoughts and thought-related information</li>
@@ -177,8 +179,10 @@
 
 <p>
     Task information is collected to create, organise, and manage your schedules,
-    provide AI-powered scheduling, display tasks on the calendar, send relevant
-    task notifications, and track task completion and productivity.
+    provide AI-powered scheduling, display tasks on the calendar, support reminders,
+    and track task completion and productivity. Flowly AI stores the individual
+    task records that make up a schedule in Firestore; it does not store each
+    generated schedule as one complete, separate schedule object.
 </p>
 
 <p>
@@ -187,10 +191,53 @@
 </p>
 
 
+<h3>Date of Birth and Age Category</h3>
+
+<p>
+    During account creation, you are asked to provide your date of birth so
+    Flowly AI can determine your age category. The exact date of birth is used
+    for this age check and is not stored in Flowly AI's backend.
+</p>
+
+<p>
+    Instead, Flowly AI stores an age category as a custom claim in Firebase
+    Authentication:
+</p>
+
+<ul>
+    <li>
+        <strong>Adult (18 or over):</strong> The claim records
+        <code>ageGroup: "adult"</code>. No additional age-transition date is stored.
+    </li>
+    <li>
+        <strong>Teen (13–17):</strong> The claim records
+        <code>ageGroup: "teen"</code> and an additional
+        <code>adultFrom</code> value in <code>YYYY-MM</code> format.
+    </li>
+</ul>
+
+<p>
+    The <code>adultFrom</code> value identifies the first month in which the
+    account is treated as an adult. It contains only a year and month, not a
+    day. While it exists, someone with access to the claim may be able to
+    infer the teenager's birth month and year approximately. When the relevant
+    month arrives, Flowly AI updates the claim to
+    <code>{ ageGroup: "adult" }</code> and deletes <code>adultFrom</code>.
+</p>
+
+<p>
+    The age claim is held in Firebase Authentication and is included in the
+    user's authentication token when the user makes requests. An offline copy
+    is also held on the user's device in local storage. Users whose date of
+    birth indicates that they are under 13 are not allowed to create an account.
+</p>
+
+
 <h2>2. AI-Powered Scheduling</h2>
 
 <p>
-    Flowly AI uses the OpenAI API and GPT-5 to provide AI-powered scheduling.
+    Flowly AI uses the OpenAI API and GPT-5 for AI-powered scheduling and
+    Deep Dive features.
 </p>
 
 <p>
@@ -236,14 +283,20 @@
     should be sent to the AI service.
 </p>
 
+<h3>Deep Dive</h3>
+
+<p>
+    Flowly AI also uses OpenAI to provide its Deep Dive feature. When you use
+    Deep Dive, the relevant item title and categories are sent to OpenAI for
+    processing, rather than the full set of information used for AI scheduling.
+</p>
+
 <p>
     OpenAI processes information sent through the API to provide the AI service.
     API inputs and outputs are not used to train OpenAI models by default unless
     the customer explicitly opts in. OpenAI may retain certain API-related data
     for abuse monitoring and security purposes according to its policies.
 </p>
-
-
 <h2>3. How We Use Your Information</h2>
 
 <p>
@@ -262,15 +315,12 @@
     <li>Provide notifications and reminders.</li>
     <li>Track task completion and productivity features.</li>
     <li>Improve the app and its features.</li>
-    <li>Understand how users interact with Flowly AI.</li>
-    <li>Monitor and improve app performance and stability.</li>
-    <li>Diagnose crashes, errors, and technical problems.</li>
+    <li>Understand how adult users interact with Flowly AI through Firebase Analytics.</li>
+    <li>Monitor and improve app performance and stability for adult users through Firebase Crashlytics.</li>
+    <li>Diagnose crashes, errors, and technical problems for adult users.</li>
     <li>Protect our services from abuse and unauthorised access.</li>
     <li>Provide customer and technical support.</li>
     <li>Comply with applicable legal obligations.</li>
-    <li>Display and measure advertisements, manage advertising frequency,
-        prevent invalid activity, and comply with advertising and privacy requirements.</li>
-    <li>Apply and remember advertising consent and privacy choices where required.</li>
 </ul>
 
 <h3>Legal Bases for Processing</h3>
@@ -295,9 +345,8 @@
     </li>
 
     <li>
-        <strong>Consent:</strong> Processing where we ask for your permission,
-        including where consent is required for particular analytics or
-        advertising-related technologies or activities. You can withdraw consent
+        <strong>Consent:</strong> Processing where we ask for your permission
+        and consent is the appropriate lawful basis. You can withdraw consent
         where processing is based on it.
     </li>
 
@@ -308,9 +357,8 @@
 </ul>
 
 <p>
-    Some third-party providers, including Google in connection with its
-    advertising services, may determine their own purposes and lawful bases
-    for processing information. Their privacy information explains their
+    Some third-party providers may process information for their own purposes
+    under their own privacy terms. Their privacy information explains that
     processing in more detail.
 </p>
 
@@ -318,32 +366,40 @@
 <h2>4. Information Collected Automatically</h2>
 
 <p>
-    Certain information may be collected automatically when you use Flowly AI
-    through services such as Firebase Analytics, Firebase Crashlytics, Firebase
-    App Check, and Google AdMob.
+    Certain technical information may be collected automatically when you use
+    Flowly AI through services such as Firebase Analytics, Firebase Crashlytics,
+    Firebase App Check, Firebase Authentication, and Google's hosting and
+    backend infrastructure. Firebase Analytics and Firebase Crashlytics are
+    enabled for adult users only and are disabled for teen users. Firebase App
+    Check applies to both age groups.
 </p>
 
-<p>This may include:</p>
+<p>This information may include, depending on the service and your age category:</p>
 
 <ul>
-    <li>App interaction and usage events</li>
+    <li>App interaction and usage events for adult users</li>
     <li>Device and system information</li>
-    <li>Engagement information</li>
-    <li>Crash and error information</li>
-    <li>Crash stack traces</li>
-    <li>Relevant application-state information</li>
-    <li>Technical identifiers</li>
-    <li>Advertising-related information, which may include an advertising identifier,
-        ad interactions, and information used to deliver or measure ads</li>
-    <li>App and device verification information</li>
-    <li>Consent and privacy-choice information relating to advertising, where applicable</li>
+    <li>Engagement information for adult users</li>
+    <li>Crash and error information, including crash stack traces, for adult users</li>
+    <li>Relevant application-state information used to diagnose technical issues</li>
+    <li>Technical and installation identifiers</li>
+    <li>App and device verification information processed by Firebase App Check</li>
+    <li>Technical request information received by Google infrastructure, which may
+        include IP address, user-agent, request time, latency, and request status</li>
 </ul>
 
 <p>
-    Flowly AI uses basic Firebase Analytics to understand how users interact
-    with the app and improve features, performance, and user experience.
-    Flowly AI does not use Firebase Analytics to create personalised
-    advertising profiles.
+    Flowly AI does not request or collect precise GPS or other precise device
+    location data. However, Google services may receive an IP address when
+    your device connects to their services and may use it for security,
+    service operation, or an approximate location estimate under Google's
+    own policies.
+</p>
+
+<p>
+    Firebase Analytics is used to understand how adult users interact with
+    Flowly AI and to improve features and the user experience. It is disabled
+    for teen users.
 </p>
 
 
@@ -351,21 +407,28 @@
 
 <p>
     Flowly AI uses third-party services to provide and maintain parts of the app.
-    These services may process information as described below.
+    These include Google Firebase services for authentication, database storage,
+    backend functions, analytics, crash reporting, and app verification, as well
+    as OpenAI for AI-powered features. These services may process information
+    as described below.
 </p>
 
 
 <h3>Firebase Firestore</h3>
 
 <p>
-    Firebase Firestore is used to store account, profile, task, schedule, and
-    other app data.
+    Firebase Firestore is used to store account, profile, task, reminder, goal,
+    preference, thought, and other app data. Individual task records that make
+    up a schedule are stored; a generated schedule is not stored as one complete,
+    separate schedule object.
 </p>
 
 <p>
-    Information stored may include your name, email address, bio, tasks,
+    Information stored may include your name, email address, bio, tasks and
+    task-completion history, reminders, goals, scheduling preferences, thoughts,
     interests, occupation, account creation information, Firebase UID, and
-    other information required for Flowly AI to function.
+    other information required for Flowly AI to function. Notification
+    preferences are stored locally on your device rather than in Firestore.
 </p>
 
 
@@ -379,7 +442,10 @@
 
 <p>
     It may process your email address, authentication provider, Firebase UID,
-    and other authentication-related information.
+    and other authentication-related information. It also holds the age-group
+    claim described in the Date of Birth and Age Category section. For teen
+    accounts, this includes the <code>adultFrom</code> year-and-month value
+    until the account transitions to adult status.
 </p>
 
 <p>
@@ -388,114 +454,45 @@
 </p>
 
 
+<h3>Firebase Cloud Functions and Google Infrastructure</h3>
+
+<p>
+    Flowly AI uses Firebase Cloud Functions and related Google infrastructure
+    to run backend operations and app features. When your device communicates
+    with these services, Google may automatically process technical request
+    information such as IP address, user-agent, request time, latency, and
+    request status for service operation, security, and diagnostics.
+</p>
+
 <h3>Firebase Analytics</h3>
 
 <p>
-    Firebase Analytics helps us understand how users interact with Flowly AI
-    and helps us improve features, performance, and the overall user experience.
+    Firebase Analytics helps us understand how adult users interact with
+    Flowly AI and helps us improve features, performance, and the overall
+    user experience. It may process app usage information, interaction events,
+    device and system information, and engagement information.
 </p>
 
 <p>
-    It may process app usage information, interaction events, device and
-    system information, and engagement information.
-</p>
-
-<p>
-    Flowly AI uses basic analytics and does not use this information to create
-    personalised advertising profiles.
-</p>
-
-
-<h3>Google AdMob and Advertising</h3>
-
-<p>
-    Flowly AI uses Google AdMob, a Google advertising service, to display
-    advertisements in the app. Depending on your location, device settings,
-    applicable law, and the privacy choices you make, ads may be personalised
-    or non-personalised.
-</p>
-
-<p>
-    To provide, limit, measure, and protect the delivery of advertisements,
-    Google AdMob and its related services may process information such as:
-</p>
-
-<ul>
-    <li>Device information, including device model, operating system, and language;</li>
-    <li>IP address and information that may be used to estimate a general location;</li>
-    <li>Advertising identifiers and other device or app identifiers, where available;</li>
-    <li>Information about the app and how advertisements are displayed or interacted with;</li>
-    <li>Ad impressions, clicks, and other advertising measurement information;</li>
-    <li>Technical information used for ad delivery, frequency capping, security, and fraud prevention;</li>
-    <li>Consent signals and advertising privacy choices, where applicable.</li>
-</ul>
-
-<p>
-    The information processed can vary depending on your device, your settings,
-    the advertising features in use, and the choices you make. Flowly AI does
-    not use Firebase Analytics to build personalised advertising profiles.
-    Advertising-related processing by Google AdMob is separate from that
-    statement and is governed by Google's services and the choices available
-    to you.
-</p>
-
-<h3>Advertising Consent and Privacy Choices</h3>
-
-<p>
-    Flowly AI uses Google's User Messaging Platform (UMP) SDK to manage
-    advertising consent and privacy choices where required. The app requests
-    updated consent information and displays a consent message when Google
-    determines that one is required for your location or circumstances.
-</p>
-
-<p>
-    The consent message may explain the relevant advertising and data-processing
-    choices available to you. The options shown can vary by location and
-    applicable requirements. You can make a choice using the message presented
-    in the app. Flowly AI uses those choices when determining whether it may
-    request advertisements, subject to the applicable technical and legal
-    requirements.
-</p>
-
-<p>
-    If Google requires the app to provide a privacy-options entry point, you can
-    use the app's <strong>Ad privacy choices</strong> setting to revisit the
-    available choices. This option may only be displayed when it is required
-    or made available by Google's consent tools.
-</p>
-
-<p>
-    Choosing not to allow personalised advertising does not necessarily mean
-    that no advertisements will be shown. Where permitted, non-personalised
-    advertisements may still be displayed. Some information may still be
-    processed for purposes such as ad delivery, frequency capping, measurement,
-    security, and fraud prevention, as permitted by applicable law and your
-    choices.
-</p>
-
-<p>
-    Google processes information under its own privacy terms and policies.
-    For more information about how Google uses information in advertising,
-    see
-    <a href="https://policies.google.com/technologies/partner-sites">
-        How Google uses information from sites or apps that use its services
-    </a>
-    and the
-    <a href="https://policies.google.com/privacy">
-        Google Privacy Policy
-    </a>.
+    Firebase Analytics is enabled for adult users only and is disabled for
+    teen users. Flowly AI does not use this information to create personalised
+    advertising profiles.
 </p>
 
 
 <h3>Firebase App Check</h3>
 
 <p>
-    Flowly AI uses Firebase App Check to help protect its backend services
-    against abuse by verifying that requests are coming from an authorised
-    version of the app or an eligible device environment. This may involve
-    processing app, device, and verification information, including
-    attestation or integrity signals. This information is used for security
-    and abuse prevention and is not intended to identify you by your name.
+    Flowly AI has Firebase App Check configured for both adult and teen users.
+    App Check may process app, device, and verification information, including
+    attestation or integrity signals, to help assess whether requests originate
+    from an authorised version of the app or an eligible device environment.
+    This information is used for security and abuse prevention and is not
+    intended to identify you by your name.
+
+    App Check is currently configured but enforcement is not enabled. This
+    means that requests without a valid App Check token are not necessarily
+    rejected on that basis alone.
 </p>
 
 
@@ -511,32 +508,28 @@
 </p>
 
 
-<h3>Microsoft Sign-In</h3>
-
-<p>
-    Microsoft services allow users to sign in using their Microsoft account.
-</p>
-
-<p>
-    Microsoft may provide Flowly AI with information required for authentication,
-    such as your name, email address, and unique account identifier.
-</p>
-
-
 <h3>OpenAI</h3>
 
 <p>
-    Flowly AI uses the OpenAI API and GPT-5 to provide AI-powered scheduling.
+    Flowly AI uses the OpenAI API and GPT-5 for AI-powered scheduling and
+    Deep Dive. Information relevant to generating a schedule may be sent to
+    OpenAI when you use AI scheduling features, as described in the
+    AI-Powered Scheduling section of this Privacy Policy.
 </p>
 
 <p>
-    Information relevant to generating a schedule may be sent to OpenAI when
-    you use AI scheduling features, as described in the AI-Powered Scheduling
-    section of this Privacy Policy.
+    When you use Deep Dive, the relevant item title and categories are sent
+    to OpenAI for processing. OpenAI processes this information to provide
+    the requested AI service. OpenAI is the only external AI provider used
+    by Flowly AI.
 </p>
 
 <p>
-    OpenAI processes this information to provide the requested AI service.
+    Flowly AI's API integration uses the <code>store: false</code> setting.
+    OpenAI states that API inputs and outputs are not used to train its models
+    by default unless a customer opts in. OpenAI may retain certain API-related
+    data for abuse monitoring, security, and service operation under its own
+    policies.
 </p>
 
 
@@ -577,10 +570,11 @@
 </p>
 
 <p>
-    Google Firebase Crashlytics retains crash reports, stack traces, and
-    associated identifiers for 90 days before beginning the process of
-    removing them from its live and backup systems. Crashlytics data is
-    used by Flowly AI to investigate and resolve technical problems.
+    Crashlytics data is used by Flowly AI to investigate and resolve technical
+    problems. The retention period is governed by Google's applicable
+    Firebase Crashlytics retention practices and may change. Google may retain
+    diagnostic information for a period after collection, including in
+    associated systems, under its own policies.
 </p>
 
 
@@ -592,11 +586,14 @@
 </p>
 
 <p>
-    Firebase Authentication manages authentication information, while Firebase
-    Firestore stores tasks, profile information, interests, occupation,
-    schedules, and other app data.
+    Firebase Authentication manages authentication information and age-group
+    claims, while Firebase Firestore stores tasks and task-completion history,
+    profile information, interests, occupation, reminders, goals, scheduling
+    preferences, thoughts, and other app data. Individual task records make up
+    the user's schedules; complete generated schedules are not stored as
+    separate schedule objects. Notification preferences are stored locally
+    on the user's device rather than in Firestore.
 </p>
-
 <p>
     Storing this information allows users to access their Flowly AI account
     and associated information across supported devices.
@@ -611,7 +608,10 @@
 
 <p>
     Passwords are managed by Firebase Authentication and are not stored or
-    accessible by Flowly AI.
+    accessible by Flowly AI. Firebase Authentication is also used for
+    account-related emails such as email verification and password resets.
+    For customer support, users can contact Flowly AI using the support
+    email address in the Contact Us section.
 </p>
 
 <p>
@@ -646,6 +646,16 @@
     because those periods can depend on the systems and providers involved.
 </p>
 
+<p>
+    When an account is deleted, Flowly AI deletes the user's Firebase
+    Authentication account and removes the associated user-specific Firestore
+    records, including tasks and task-completion history, reminders, goals,
+    preferences, thoughts, and other account data. The associated age-group
+    claim is removed with the Firebase Authentication account. Notification
+    preferences are stored locally on the user's device and are not part of
+    the Firestore records deleted by the account-deletion process.
+</p>
+
 
 <h3>International Data Transfers</h3>
 
@@ -672,13 +682,6 @@
 <p>
     Depending on your location and applicable privacy laws, you may have rights
     concerning your personal information, including the right to:
-</p>
-
-<p>
-    You can also use the in-app <strong>Ad privacy choices</strong> setting,
-    where it is available, to revisit advertising consent choices managed
-    through Google's consent tools. This does not replace any privacy rights
-    you may have under applicable law.
 </p>
 
 <ul>
@@ -766,14 +769,26 @@
 <ul>
     <li>Name</li>
     <li>Email address</li>
-    <li>Tasks</li>
+    <li>Tasks and task-completion history</li>
+    <li>Reminders</li>
+    <li>Goals</li>
+    <li>Scheduling and other stored preferences</li>
+    <li>Thoughts and Thoughtbox content</li>
     <li>Bio</li>
     <li>Interests</li>
     <li>Occupation</li>
-    <li>Account information</li>
+    <li>Account information and associated age-group claims</li>
     <li>Firebase UID</li>
     <li>Other user-specific data associated with your account</li>
 </ul>
+
+<p>
+    Notification preferences are stored locally on your device rather than
+    in Firestore, so they are not part of the server-side Firestore records
+    deleted through this process. Some provider logs, backups, and technical
+    records may remain temporarily under the retention practices described
+    in this Policy.
+</p>
 
 <p>
     If you cannot access your account or cannot delete it through the app,
@@ -798,27 +813,33 @@
 <h2>9. Children's Privacy</h2>
 
 <p>
-    Flowly AI is not intended for children under the age of 13.
+    Flowly AI is not available to children under the age of 13. During
+    account creation, users are asked to provide their date of birth so
+    Flowly AI can determine their age category. Users whose date of birth
+    indicates that they are under 13 are not allowed to create an account.
 </p>
 
 <p>
-    We do not knowingly collect personal information from children under 13.
-    If you are a parent or guardian and believe a child under 13 has created
-    an account or provided information to Flowly AI, please contact us so
-    that we can investigate and take appropriate steps.
+    The exact date of birth is not stored in Flowly AI's backend. Instead,
+    an age-group claim is stored in Firebase Authentication. Adult accounts
+    have an <code>ageGroup: "adult"</code> claim. Teen accounts have an
+    <code>ageGroup: "teen"</code> claim and an <code>adultFrom</code> value
+    in year-and-month format, which is deleted when the account transitions
+    to adult status. Further details are provided in the Date of Birth and
+    Age Category section above.
 </p>
 
 <p>
-    Age-related protections and advertising settings may also depend on the
-    app's declared audience, the user's location, and applicable platform
-    and legal requirements. We will configure these settings to reflect
-    the audience Flowly AI is made available to.
+    Firebase Analytics and Firebase Crashlytics are enabled for adult users
+    only and are disabled for teen users. Firebase App Check is configured
+    for both age groups. Other core services, including authentication,
+    Firestore storage, and AI features, are used as described in this Policy.
 </p>
 
 <p>
-    If we discover that we have collected personal information from a child
-    under 13 without appropriate consent, we will take reasonable steps to
-    delete that information.
+    If you believe a child under 13 has attempted to create an account or
+    that information has been collected contrary to this age restriction,
+    please contact us so we can investigate and take appropriate steps.
 </p>
 
 <p>
